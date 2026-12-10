@@ -1,6 +1,3 @@
-// Builds the HTML page as a string (no template engine needed).
-
-// Escape user input before putting it into HTML (protects against XSS).
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -10,7 +7,6 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-// Position of the marker on the scale (scale shows BMI from 15 to 40).
 function markerPosition(bmi) {
   const min = 15;
   const max = 40;

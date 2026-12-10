@@ -45,7 +45,6 @@ body {
   color: var(--muted);
 }
 
-/* Two columns on wide screens, one column on phones */
 .layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -65,8 +64,6 @@ body {
   border-radius: 4px;
   padding: 24px;
 }
-
-/* ---------- Form ---------- */
 
 .field {
   display: block;
@@ -156,8 +153,6 @@ body {
   padding-left: 20px;
 }
 
-/* ---------- Hint panel (before calculation) ---------- */
-
 .panel--hint {
   background: transparent;
   border-style: dashed;
@@ -202,8 +197,6 @@ body {
   font-size: 14px;
 }
 
-/* ---------- Result (colour depends on category) ---------- */
-
 .result {
   border-top: 6px solid var(--cat);
 }
@@ -243,7 +236,6 @@ body {
   height: 10px;
 }
 
-/* widths match BMI ranges on a 15–40 scale */
 .scale__seg--underweight { width: 14%; background: var(--underweight); }
 .scale__seg--normal { width: 26%; background: var(--normal); }
 .scale__seg--overweight { width: 20%; background: var(--overweight); }

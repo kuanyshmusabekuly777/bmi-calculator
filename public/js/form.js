@@ -1,5 +1,3 @@
-// Client-side validation: checks the form before it is sent to the server.
-// The server validates again, because client checks can be bypassed.
 const form = document.querySelector('.form');
 const messageBox = document.querySelector('.client-error');
 
@@ -27,8 +25,7 @@ form.addEventListener('submit', (event) => {
   heightInput.classList.toggle('invalid', Boolean(checkField(heightInput, 'Height')));
 
   if (errors.length > 0) {
-    event.preventDefault(); // stop the form from being sent
-    // textContent (not innerHTML) so text is never interpreted as HTML
+    event.preventDefault();
     messageBox.replaceChildren(
       ...errors.map((text) => {
         const p = document.createElement('p');
