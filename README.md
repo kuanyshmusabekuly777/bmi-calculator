@@ -42,15 +42,11 @@ Open http://localhost:3000 in the browser.
 
 Initialized the project with `npm init -y` and installed Express with `npm install express`.
 
-_Screenshot:_
-
 ![Step 1](screenshots/step1.png)
 
 ## Step 2. Create an Express server
 
 `server.js` imports the app from `app.js` and starts listening on port 3000.
-
-_Screenshot:_
 
 ![Step 2](screenshots/step2.png)
 
@@ -58,8 +54,6 @@ _Screenshot:_
 
 In `app.js`, `express.urlencoded({ extended: true })` parses form data so it is
 available in `req.body`. `express.static` serves CSS and JS from the `public` folder.
-
-_Screenshot:_
 
 ![Step 3](screenshots/step3.png)
 
@@ -132,5 +126,24 @@ Example: 85 kg and 175 cm give BMI 27.8, Overweight.
 
 ## Summary
 
-_Write a few sentences in your own words: what you did, what was new for you,
-what problems you met and how you solved them._
+In this assignment I built a BMI calculator web service with Node.js and Express.
+The server has two routes: `GET /` returns an HTML form, and `POST /calculate-bmi`
+reads the weight and height from `req.body`, validates them, calculates the BMI
+and returns the result with a colour-coded category.
+
+What was new for me:
+- how routing works in Express and the difference between GET and POST requests;
+- why `express.urlencoded()` middleware is needed to read form data from `req.body`;
+- that validation must be done on the server, not only in the browser,
+  because client-side checks can be bypassed.
+
+Problems I met:
+- `npm install` did not run in PowerShell because script execution was disabled
+  in Windows. I solved it by using `npm.cmd` instead of `npm`.
+- The BMI ranges in the task have gaps (24.9–25 and 29.9–30), so a value like
+  24.95 had no category. I used `< 25` and `< 30` in the code to cover all values.
+- In Express 5 `req.body` is `undefined` when a request has no body,
+  so I added a fallback (`req.body ?? {}`) to avoid errors.
+
+As a result, the application calculates BMI correctly, shows clear error messages
+for invalid input and works on both desktop and mobile screens.
