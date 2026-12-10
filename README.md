@@ -44,20 +44,11 @@ Initialized the project with `npm init -y` and installed Express with `npm insta
 
 ![Step 1](screenshots/step1.png)
 
-**Result:** `npm ls` shows that Express 5.3.0 is installed, and it is listed in `dependencies` in `package.json`.
-
-![Step 1 — result](screenshots/step1-result.png)
-
 ## Step 2. Create an Express server
 
 `server.js` imports the app from `app.js` and starts listening on port 3000.
 
 ![Step 2](screenshots/step2.png)
-
-**Result:** a request to `http://localhost:3000/` returns `200 OK` with the header
-`X-Powered-By: Express` and the HTML page.
-
-![Step 2 — result](screenshots/step2-result.png)
 
 ## Step 3. Middleware and request parsing
 
@@ -65,12 +56,6 @@ In `app.js`, `express.urlencoded({ extended: true })` parses form data so it is
 available in `req.body`. `express.static` serves CSS and JS from the `public` folder.
 
 ![Step 3](screenshots/step3.png)
-
-**Result:** the form data is sent with `Content-Type: application/x-www-form-urlencoded`.
-The middleware parses it into `req.body`, so the server reads `weight=70` and `height=175`
-and returns BMI 22.9.
-
-![Step 3 — result](screenshots/step3-result.png)
 
 ## Step 4. BMI calculator endpoints
 
@@ -92,16 +77,6 @@ and greater than 0. If not, the server responds with status 400 and shows error 
 **The form returned by `GET /`:**
 
 ![Step 4 — form](screenshots/step4-form.png)
-
-**Result:** valid input returns status 200 with the BMI, invalid input returns status 400
-with error messages.
-
-![Step 4 — result](screenshots/step4-result.png)
-
-**Server-side validation in the browser** (weight −70, height 0, sent without the
-client-side check):
-
-![Step 4 — server validation](screenshots/step4-server-error.png)
 
 ## Step 5. Return the BMI result
 
