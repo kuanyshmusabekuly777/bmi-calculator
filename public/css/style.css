@@ -1,0 +1,278 @@
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5c5a55;
+  --line: #d9d5cc;
+  --accent: #1f3d33;
+
+  --underweight: #2f6db0;
+  --normal: #2e7d4f;
+  --overweight: #d4a106;
+  --obese: #c23a2b;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 880px;
+  padding: 48px 24px;
+  margin: 0 auto;
+}
+
+.page__header h1 {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page__header p {
+  margin: 0 0 32px;
+  color: var(--muted);
+}
+
+/* Two columns on wide screens, one column on phones */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .layout {
+    grid-template-columns: 5fr 4fr;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+/* ---------- Form ---------- */
+
+.field {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field__control {
+  display: flex;
+  align-items: stretch;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 18px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #a9a49a;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+}
+
+.field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.field input.invalid {
+  border-color: var(--error);
+  background: #fdf3f2;
+}
+
+.field__unit {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--muted);
+  background: #efece5;
+  border: 1px solid #a9a49a;
+  border-radius: 0 6px 6px 0;
+}
+
+.button {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #142a23;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.errors,
+.client-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  color: var(--error);
+  background: #fdf3f2;
+  border-left: 3px solid var(--error);
+}
+
+.errors p,
+.client-error p {
+  margin: 0;
+}
+
+.errors ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+/* ---------- Hint panel (before calculation) ---------- */
+
+.panel--hint {
+  background: transparent;
+  border-style: dashed;
+}
+
+.panel--hint h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.ranges {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ranges td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ranges td:last-child {
+  text-align: right;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.dot--underweight { background: var(--underweight); }
+.dot--normal { background: var(--normal); }
+.dot--overweight { background: var(--overweight); }
+.dot--obese { background: var(--obese); }
+
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Result (colour depends on category) ---------- */
+
+.result {
+  border-top: 6px solid var(--cat);
+}
+
+.result--underweight { --cat: var(--underweight); --cat-bg: #eef4fb; --cat-text: #1f4f85; }
+.result--normal { --cat: var(--normal); --cat-bg: #eef7f1; --cat-text: #1f5c39; }
+.result--overweight { --cat: var(--overweight); --cat-bg: #fdf7e2; --cat-text: #6e5300; }
+.result--obese { --cat: var(--obese); --cat-bg: #fcefed; --cat-text: #8f2519; }
+
+.result {
+  background: var(--cat-bg);
+}
+
+.result__label {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result__value {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.result__category {
+  margin: 4px 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cat-text);
+}
+
+.scale {
+  position: relative;
+  display: flex;
+  height: 10px;
+}
+
+/* widths match BMI ranges on a 15–40 scale */
+.scale__seg--underweight { width: 14%; background: var(--underweight); }
+.scale__seg--normal { width: 26%; background: var(--normal); }
+.scale__seg--overweight { width: 20%; background: var(--overweight); }
+.scale__seg--obese { width: 40%; background: var(--obese); }
+
+.scale__marker {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 20px;
+  margin-left: -2px;
+  background: var(--text);
+}
+
+.scale__ticks {
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.scale__ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.scale__ticks span:nth-child(1) { left: 0; transform: none; }
+.scale__ticks span:nth-child(2) { left: 14%; }
+.scale__ticks span:nth-child(3) { left: 40%; }
+.scale__ticks span:nth-child(4) { left: 60%; }
+.scale__ticks span:nth-child(5) { right: 0; transform: none; }
